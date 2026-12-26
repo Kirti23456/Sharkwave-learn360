@@ -2,7 +2,9 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    "http://localhost:5000/api",
 });
 
 api.interceptors.request.use((config) => {
@@ -13,7 +15,6 @@ api.interceptors.request.use((config) => {
   }
 
   // Axios automatically sets multipart boundary for FormData.
-  // Do not force application/json for file uploads.
   if (config.data instanceof FormData) {
     delete config.headers["Content-Type"];
   }
