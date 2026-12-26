@@ -2,10 +2,11 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
-const assignmentRoutes = require("./routes/assignmentRoutes");
-const connectDB = require("./config/db");
-const submissionRoutes = require("./routes/submissionRoutes");
 const path = require("path");
+
+const assignmentRoutes = require("./routes/assignmentRoutes");
+const submissionRoutes = require("./routes/submissionRoutes");
+const connectDB = require("./config/db");
 
 dotenv.config();
 
@@ -19,7 +20,6 @@ app.use(
   })
 );
 
-// Increased request body size limit to 25MB
 app.use(express.json({ limit: "25mb" }));
 
 app.use(
@@ -29,10 +29,7 @@ app.use(
   })
 );
 
-// Database connection
-connectDB();
-
-// Health check route
+// Routes
 app.use("/api/health", require("./routes/healthRoutes"));
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/schools", require("./routes/schoolRoutes"));
@@ -64,10 +61,23 @@ app.use("/api/tests", require("./routes/testRoutes"));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use("/api/submissions", submissionRoutes);
-app.use("/api/submissions", require("./routes/submissionRoutes"));
 
-const PORT = process.env.PORT || 5000;
+// Start server only after database connection
+const startServer = async () => {
+  try {
+    await connectDB();
 
-app.listen(PORT, () => {
-  console.log(`Sharkwave Learn360 server running on port ${PORT}`);
-});
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(
+        `Sharkwave Learn360 server running on port ${PORT}`
+      );
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
