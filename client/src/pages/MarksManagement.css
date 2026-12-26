@@ -1,0 +1,223 @@
+
+.marks-intro {
+  margin-bottom: 22px;
+}
+
+.marks-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.marks-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #dbe7f5;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: #fff;
+  color: #29466d;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.marks-tabs button.active {
+  background: #1559b7;
+  color: #fff;
+  border-color: #1559b7;
+  box-shadow: 0 5px 15px rgba(21, 89, 183, 0.16);
+}
+
+.marks-assessment-card,
+.marks-upload-card {
+  background: #fff;
+  border: 1px solid #e0eaf6;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 22px;
+  box-shadow: 0 5px 18px rgba(27, 68, 115, 0.045);
+}
+
+.marks-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.marks-section-heading h3,
+.marks-upload-info h3 {
+  margin: 5px 0 0;
+  color: #17345c;
+}
+
+.marks-reset-button,
+.marks-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d5e5f7;
+  border-radius: 9px;
+  background: #f4f8ff;
+  color: #1559b7;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.marks-assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.marks-upload-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.marks-upload-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #1765c1;
+}
+
+.marks-upload-info p {
+  margin: 6px 0 0;
+  color: #6b7f99;
+  font-size: 13px;
+}
+
+.marks-upload-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.marks-upload-controls input {
+  max-width: 240px;
+  color: #526984;
+}
+
+.marks-upload-controls input::file-selector-button {
+  padding: 9px 12px;
+  border: 1px solid #dbe7f5;
+  border-radius: 7px;
+  background: #f4f8ff;
+  color: #24558c;
+  cursor: pointer;
+}
+
+.marks-records {
+  margin-top: 22px;
+}
+
+.marks-progress {
+  color: #597493;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 13px;
+}
+
+.marks-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.marks-table th {
+  text-align: left;
+  background: #f2f7fd;
+  color: #355475;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 14px;
+  white-space: nowrap;
+}
+
+.marks-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #eaf0f7;
+  color: #405b7b;
+  font-size: 14px;
+}
+
+.marks-table td strong {
+  color: #193b65;
+}
+
+.marks-table input {
+  width: 120px;
+  max-width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #d7e3f1;
+  border-radius: 8px;
+  outline: none;
+  color: #17345c;
+  background: #fff;
+}
+
+.marks-table input:focus {
+  border-color: #2585df;
+  box-shadow: 0 0 0 3px rgba(37, 133, 223, 0.1);
+}
+
+.marks-low-score {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #fff0ef;
+  color: #c63e36;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.marks-weak-description {
+  margin: -5px 0 18px;
+  color: #6b7f99;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .marks-assessment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .marks-upload-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .marks-upload-controls {
+    width: 100%;
+  }
+
+  .marks-upload-controls input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .marks-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .marks-tabs button {
+    flex: 1;
+  }
+}

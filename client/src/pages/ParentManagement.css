@@ -1,0 +1,164 @@
+
+.parent-help-text {
+  margin: 8px 0 15px;
+  color: #8792a2;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.parent-student-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.parent-student-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background: #f7f9fc;
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.parent-student-option:hover {
+  border-color: #1598b9;
+  background: #f0f9fb;
+}
+
+.parent-student-option.selected {
+  border-color: #1598b9;
+  background: #eaf6f8;
+}
+
+.parent-student-option input {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: #168bad;
+  flex-shrink: 0;
+}
+
+.parent-student-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.parent-student-details strong {
+  color: #19366e;
+  font-size: 14px;
+}
+
+.parent-student-details small {
+  color: #8792a2;
+  font-size: 12px;
+}
+
+.parent-selected-count {
+  margin: 14px 0 0;
+  color: #168bad;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.parent-linked-children {
+  margin-top: 13px;
+}
+
+.parent-linked-children > strong {
+  color: #344b70;
+  font-size: 12px;
+}
+
+.parent-child-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.parent-child-tags span {
+  padding: 6px 10px;
+  color: #168bad;
+  background: #eaf6f8;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.parent-linked-children > small {
+  display: block;
+  margin-top: 7px;
+  color: #8792a2;
+}
+
+@media (max-width: 540px) {
+  .parent-student-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Parent record action buttons */
+
+.parent-record-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding-left: 15px;
+  flex-shrink: 0;
+}
+
+.parent-edit-button,
+.parent-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.parent-edit-button {
+  color: #1769a6;
+  background: #eaf5fc;
+  border: 1px solid #cde6f5;
+}
+
+.parent-edit-button:hover {
+  background: #d8edfa;
+}
+
+.parent-delete-button {
+  color: #c03939;
+  background: #fff0f0;
+  border: 1px solid #f3d1d1;
+}
+
+.parent-delete-button:hover {
+  background: #ffe0e0;
+}
+
+@media (max-width: 650px) {
+  .parent-record-actions {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    margin-top: 12px;
+  }
+
+  .parent-edit-button,
+  .parent-delete-button {
+    flex: 1;
+  }
+}
