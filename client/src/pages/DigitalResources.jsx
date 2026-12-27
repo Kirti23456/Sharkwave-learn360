@@ -107,13 +107,16 @@ const DigitalResources = () => {
     setIsError(error);
   };
 
-  const fileUrl = (url) => {
-    if (!url) return "";
+  const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/api\/?$/, "");
 
-    return url.startsWith("http")
-      ? url
-      : `http://localhost:5000${url}`;
-  };
+const fileUrl = (url) => {
+  if (!url) return "";
+  if (url.startsWith("http://localhost:5000")) {
+    return url.replace("http://localhost:5000", API_BASE);
+  }
+  if (url.startsWith("http")) return url;
+  return `${API_BASE}${url.startsWith("/") ? "" : "/"}${url}`;
+};
 
   const getSchoolIds = (items = []) => {
     if (!Array.isArray(items)) return [];
